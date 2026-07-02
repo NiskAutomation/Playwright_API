@@ -1,36 +1,36 @@
-# 🎭 Playwright API Automation Suite
+# � Playwright API Automation Suite
 
-A colorful and practical API test project built with Playwright for validating REST endpoints with modern automation practices.
+> A vibrant, modern API testing project powered by Playwright for fast and reliable REST API validation.
 
-## ✨ Highlights
-- ✅ GET, POST, and PUT request examples
-- ✅ API response assertions with Playwright
-- ✅ HTML test reporting
-- ✅ Ready-to-run test scripts
+## ✨ What makes this project shine
+- 🌟 GET, POST, and PUT API examples
+- 🎯 Strong assertions for status codes and response data
+- 📈 HTML reporting for test results
+- ⚡ Ready-to-run scripts for quick execution
 
 ## 🧪 Covered Scenarios
-- Fetch data from a public API
-- Authenticate and create a booking token
-- Create and update booking records
+- 🌐 Fetch data from a public API
+- 🔐 Authenticate and generate a booking token
+- 🛏️ Create and update booking records
 
 ## 🚀 Quick Start
 
-### Install dependencies
+### 1) Install dependencies
 ```bash
 npm install
 ```
 
-### Install Playwright browsers
+### 2) Install Playwright browsers
 ```bash
 npx playwright install
 ```
 
-### Run tests
+### 3) Run all tests
 ```bash
 npm test
 ```
 
-### Run a specific test file
+### 4) Run a specific test file
 ```bash
 npx playwright test tests/putpatchcall.spec.js
 ```
@@ -46,10 +46,10 @@ README.md
 ```
 
 ## 📊 Reporting
-HTML reports can be opened with:
+Open the HTML report with:
 ```bash
 npx playwright show-report
 ```
 
 ## 💡 Notes
-This project uses the Restful Booker API for end-to-end API test demonstrations and can be expanded with PATCH, DELETE, and data-driven scenarios.
+This project uses the Restful Booker API for practical API automation demos and can be expanded with PATCH, DELETE, and data-driven tests.
