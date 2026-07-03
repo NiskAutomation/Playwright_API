@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flag Hoisting Banner Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    /* banner */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 200px;
+      padding: 0 40px;
+      background: linear-gradient(270deg, #FF9932, #FFFFFF, #138808, #FF9932);
+      background-size: 400% 400%;
+      animation: bgPan 8s ease infinite;
+      border-bottom: 4px solid #000080;
+    }
+
+    @keyframes bgPan {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* shimmer */
+    .shimmer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shimmer 3s infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer {
+      0%   { opacity: 0.3; transform: translateX(-100%); }
+      100% { opacity: 0.6; transform: translateX(100%); }
+    }
+
+    /* text */
+    .text-block {
+      z-index: 2;
+      color: #1a1a1a;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+    .text-block h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #000080;
+      margin: 0;
+    }
+    .text-block p {
+      margin: 8px 0 0;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* pole assembly */
+    .pole-assembly {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 5vw;
+    }
+    .pole {
+      position: relative;
+      width: 6px;
+      height: 240px;
+      background: linear-gradient(to right, #8B4513, #A0522D, #8B4513);
+      border-radius: 3px;
+      box-shadow: inset -1px 0 2px rgba(0,0,0,0.3), 2px 2px 6px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .finial {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      z-index: 3;
+    }
+    .finial svg { animation: spin 12s linear infinite; }
+
+    /* flag */
+    .flag-wrap {
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      width: 120px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 2px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+      transform-origin: left center;
+      transform: translateY(220px);
+      animation: hoist 2.5s ease-out forwards, wave 2s ease-in-out infinite 2.5s;
+    }
+    .stripe {
+      flex: 1;
+      width: 100%;
+    }
+    .stripe.saffron { background: #FF9932; }
+    .stripe.white   { background: #FFFFFF; position: relative; }
+    .stripe.green   { background: #138808; }
+
+    .chakra-box {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .chakra-box svg { animation: spin 8s linear infinite; }
+
+    .base {
+      width: 40px; height: 12px;
+      background: #5c4033;
+      border-radius: 2px;
+      margin-top: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes hoist {
+      0%   { transform: translateY(220px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes wave {
+      0%,100% { transform: translateY(0) skewX(0deg) scaleX(1); }
+      20%     { transform: translateY(-2px) skewX(2deg) scaleX(1.02); }
+      40%     { transform: translateY(0) skewX(-1deg) scaleX(0.99); }
+      60%     { transform: translateY(2px) skewX(1deg) scaleX(1.01); }
+      80%     { transform: translateY(0) skewX(-2deg) scaleX(0.98); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="shimmer"></div>
+
+    <div class="text-block">
+      <h1>Proud Nation</h1>
+      <p>Celebrating Unity in Diversity</p>
+    </div>
+
+    <div class="pole-assembly">
+      <div class="pole">
+        <div class="finial">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#000080" stroke-width="1" />
+            <!-- 24 spokes -->
+            <g stroke="#000080" stroke-width="0.8">
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(0 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(15 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(30 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(45 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(60 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(75 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(90 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(105 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(120 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(135 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(150 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(165 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(180 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(195 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(210 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(225 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(240 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(255 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(270 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(285 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(300 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(315 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(330 12 12)" />
+              <line x1="12" y1="2" x2="12" y2="22" transform="rotate(345 12 12)" />
+            </g>
+            <circle cx="12" cy="12" r="2" fill="#000080" />
+          </svg>
+        </div>
+
+        <div class="flag-wrap">
+          <div class="stripe saffron"></div>
+          <div class="stripe white">
+            <div class="chakra-box">
+              <svg width="44" height="44" viewBox="0 0 44 44">
+                <circle cx="22" cy="22" r="20" fill="none" stroke="#000080" stroke-width="1.2" />
+                <g stroke="#000080" stroke-width="1">
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(0 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(15 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(30 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(45 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(60 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(75 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(90 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(105 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(120 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(135 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(150 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(165 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(180 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(195 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(210 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(225 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(240 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(255 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(270 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(285 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(300 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(315 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(330 22 22)" />
+                  <line x1="22" y1="2" x2="22" y2="42" transform="rotate(345 22 22)" />
+                </g>
+                <circle cx="22" cy="22" r="2.5" fill="#000080" />
+              </svg>
+            </div>
+          </div>
+          <div class="stripe green"></div>
+        </div>
+      </div>
+
+      <div class="base"></div>
+    </div>
+  </div>
+
+  <div style="padding: 40px; text-align: center; color: #444;">
+    <p>Open this file in any browser to see the live flag-hoisting animation.</p>
+    <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.7;">
+      React version available in <code>FlagBanner.jsx</code>
+    </p>
+  </div>
+
+</body>
+</html>

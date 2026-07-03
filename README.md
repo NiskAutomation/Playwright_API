@@ -1,15 +1,41 @@
-# � Playwright API Automation Suite
+<div align="center">
 
-> A vibrant, modern API testing project powered by Playwright for fast and reliable REST API validation.
+  <!-- 🎨 Colorful Banner Header -->
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=🎭%20Playwright%20API%20Automation&fontSize=45&fontColor=ffffff&animation=fadeIn&fontAlignY=35" alt="banner"/>
 
-## ✨ What makes this project shine
-- 🌟 GET, POST, and PUT API examples
+  <br/>
+
+  <!-- 🛡️ Badges -->
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright"/>
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/REST%20API-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="REST API"/>
+  <img src="https://img.shields.io/badge/HTML%20Report-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML Report"/>
+
+  <br/><br/>
+
+  <!-- 📝 Subtitle -->
+  <p>
+    <b>✨ A vibrant, modern API testing suite powered by Playwright for fast and reliable REST API validation. ✨</b>
+  </p>
+
+  <!-- 🚀 Quick Links -->
+  <a href="#-quick-start">🚀 Quick Start</a> •
+  <a href="#-project-structure">📁 Project Structure</a> •
+  <a href="#-reporting">📊 Reporting</a>
+
+</div>
+
+---
+
+## 🌟 What makes this project shine
+- 🌐 GET, POST, and PUT API examples
 - 🎯 Strong assertions for status codes and response data
 - 📈 HTML reporting for test results
 - ⚡ Ready-to-run scripts for quick execution
 
 ## 🧪 Covered Scenarios
-- 🌐 Fetch data from a public API
+- 🌍 Fetch data from a public API
 - 🔐 Authenticate and generate a booking token
 - 🛏️ Create and update booking records
 
@@ -53,3 +79,10 @@ npx playwright show-report
 
 ## 💡 Notes
 This project uses the Restful Booker API for practical API automation demos and can be expanded with PATCH, DELETE, and data-driven tests.
+
+---
+
+<div align="center">
+  <p>Made with ❤️ and ☕ using Playwright</p>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" alt="footer"/>
+</div>
