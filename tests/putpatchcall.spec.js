@@ -55,6 +55,5 @@ test('PUT Example', async function ({ request }) {
     expect(updateBookingResponse.status()).toBe(200);
 
     //verify price updated or not
-    expect
     //Veridy additional needs updated to dinner
 });

@@ -29,7 +29,7 @@
 ---
 
 ## 🌟 What makes this project shine
-- 🌐 GET, POST, and PUT API examples
+- 🌐 GET, POST, PUT, and DELETE API examples
 - 🎯 Strong assertions for status codes and response data
 - 📈 HTML reporting for test results
 - ⚡ Ready-to-run scripts for quick execution
@@ -37,7 +37,7 @@
 ## 🧪 Covered Scenarios
 - 🌍 Fetch data from a public API
 - 🔐 Authenticate and generate a booking token
-- 🛏️ Create and update booking records
+- 🛏️ Create, update, and delete booking records
 
 ## 🚀 Quick Start
 
@@ -67,6 +67,7 @@ tests/
   getcall.spec.js
   postcall.spec.js
   putpatchcall.spec.js
+  deletecall.spec.js
 playwright.config.js
 README.md
 ```
@@ -78,7 +79,7 @@ npx playwright show-report
 ```
 
 ## 💡 Notes
-This project uses the Restful Booker API for practical API automation demos and can be expanded with PATCH, DELETE, and data-driven tests.
+This project uses the Restful Booker API for practical API automation demos and includes GET, POST, PUT, and DELETE operations with strong assertions. It can be expanded with PATCH and data-driven tests.
 
 ---
 
