@@ -61,15 +61,23 @@ npm test
 npx playwright test tests/putpatchcall.spec.js
 ```
 
-## 📁 Project Structure
+## 📁 Project Hierarchy
+
 ```text
-tests/
-  getcall.spec.js
-  postcall.spec.js
-  putpatchcall.spec.js
-  deletecall.spec.js
-playwright.config.js
-README.md
+Playwright_API/
+│
+├── 📂 tests/                          # Test suite directory
+│   ├── 📄 getcall.spec.js             # GET API tests — fetch and validate public API data
+│   ├── 📄 postcall.spec.js            # POST API tests — authentication & create bookings
+│   ├── 📄 putpatchcall.spec.js        # PUT API tests — update existing booking records
+│   ├── 📄 deletecall.spec.js          # DELETE API tests — remove booking records
+│   └── 📄 monitorapi.spec.js          # API Health Monitoring — response time & status checks
+│
+├── 📄 playwright.config.js            # Playwright configuration (browsers, reporters, timeouts)
+├── 📄 package.json                   # Project dependencies & npm scripts
+├── 📄 package-lock.json              # Locked dependency versions
+├── 📄 README.md                      # Project documentation (this file)
+└── 📄 .gitignore                     # Git ignore rules
 ```
 
 ## 📊 Reporting
